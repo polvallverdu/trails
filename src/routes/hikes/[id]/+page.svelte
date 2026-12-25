@@ -44,36 +44,38 @@
 <svelte:head><title>{title || 'Hike'} · Trails</title></svelte:head>
 
 {#if hike}
-	<HikeView {hike} {addressOf}>
-		{#snippet over()}
-			<Header title={hike.title} back="/" transparent />
-		{/snippet}
-		{#snippet heading()}
-			<input
-				bind:value={title}
-				onblur={rename}
-				onconfirm={rename}
-				aria-label="Title"
-				class="h-12 font-sign text-[8.3vw] text-foreground sm:text-[34px]"
-			/>
-		{/snippet}
-		<View class="flex flex-row px-5 lg:px-10">
-			<a href="/hikes/{hike.id}/share" class="h-12 items-center justify-center bg-secondary px-6 active:opacity-80">
-				<Text class="font-sign text-xl text-secondary-foreground">{isOnline(hike.published) ? 'Published' : 'Share'}</Text>
-			</a>
-		</View>
-		{#if hike.notes.length}
-			<View class="flex flex-col gap-3 px-5 lg:px-10">
-				<Text role="heading" aria-level="2" class="font-sign text-2xl text-foreground">Voice notes</Text>
-				{#each hike.notes as note (note.name)}
-					<VoiceNote {note} />
-				{/each}
+	<View class="h-full bg-background" style="view-transition-name: hike-{hike.id}">
+		<HikeView {hike} {addressOf}>
+			{#snippet over()}
+				<Header title={hike.title} back="/" transparent />
+			{/snippet}
+			{#snippet heading()}
+				<input
+					bind:value={title}
+					onblur={rename}
+					onconfirm={rename}
+					aria-label="Title"
+					class="h-12 font-sign text-[8.3vw] text-foreground sm:text-[34px]"
+				/>
+			{/snippet}
+			<View class="flex flex-row px-5 lg:px-10">
+				<a href="/hikes/{hike.id}/share" class="h-12 items-center justify-center bg-secondary px-6 active:opacity-80">
+					<Text class="font-sign text-xl text-secondary-foreground">{isOnline(hike.published) ? 'Published' : 'Share'}</Text>
+				</a>
 			</View>
-		{/if}
-		{#snippet end()}
-			<button class="mx-5 h-12 items-start justify-center active:opacity-70 lg:mx-10" ontap={remove}>
-				<Text class="font-strong text-base text-destructive">Delete hike</Text>
-			</button>
-		{/snippet}
-	</HikeView>
+			{#if hike.notes.length}
+				<View class="flex flex-col gap-3 px-5 lg:px-10">
+					<Text role="heading" aria-level="2" class="font-sign text-2xl text-foreground">Voice notes</Text>
+					{#each hike.notes as note (note.name)}
+						<VoiceNote {note} />
+					{/each}
+				</View>
+			{/if}
+			{#snippet end()}
+				<button class="mx-5 h-12 items-start justify-center active:opacity-70 lg:mx-10" ontap={remove}>
+					<Text class="font-strong text-base text-destructive">Delete hike</Text>
+				</button>
+			{/snippet}
+		</HikeView>
+	</View>
 {/if}

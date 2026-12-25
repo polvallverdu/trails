@@ -11,7 +11,8 @@
 	const picture = $derived(hike.cover && pictureOf(hike.cover));
 </script>
 
-<a href="/hikes/{hike.id}" class="flex flex-col active:opacity-80">
+<!-- It grows into the page of the hike, which has the same name. -->
+<a href="/hikes/{hike.id}" style="view-transition-name: hike-{hike.id}" class="flex flex-col bg-background active:opacity-80">
 	<View class="relative overflow-hidden {picture ? 'h-60' : 'h-40 bg-secondary'}">
 		{#if picture}
 			<Image src={picture} class="h-full w-full" alt="" />

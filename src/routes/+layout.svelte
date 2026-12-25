@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { View } from '@sveltynx/kit/components';
+	import { pageTransitions } from '@sveltynx/kit/transitions';
 	import { offerToGoOn } from '#lib/finish.ts';
 	import { recorder } from '#lib/recorder.svelte.ts';
 	import * as QuickActions from '@sveltynx/quick-actions';
@@ -9,6 +10,8 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	pageTransitions();
 
 	onMount(() => {
 		void recorder.open().then((lost) => (lost ? offerToGoOn() : undefined));
